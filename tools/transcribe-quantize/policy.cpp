@@ -52,6 +52,12 @@ bool iequals(const char * a, const char * b) {
 // override pattern.
 
 Bucket classify_tensor(const std::string & name, int64_t ne0) {
+    // GigaAM Multilingual-v2 reads these when preparing language conditioning.
+    // The two frame projection matrices still follow the normal linear policy.
+    if (name == "lang.embed.weight" || name == "lang.fusion.0.emb.weight" || starts_with(name, "lang.film.")) {
+        return Bucket::Norm;
+    }
+
     // --- Decoder token embeddings ---
     // Cohere and Qwen3-ASR tie the input embedding to the LM head. Under
     // _M presets it bumps to Q6_K — without this, WER regresses

@@ -174,6 +174,11 @@ negligible size savings. Current examples: Whisper `enc.pos_emb.weight` /
 `enc.embedder.comp.log_k`, and Voxtral-Realtime `dec.time_embed.inv_freq`
 (the ada-norm time-embedding inverse-frequency table).
 
+GigaAM Multilingual-v2 keeps `lang.embed.weight`, the `lang.film.*`
+tensors, and `lang.fusion.0.emb.weight` at F32 for the language
+conditioning setup. The two frame projection matrices in late fusion
+follow the linear policy.
+
 ## Loader allowlist
 
 Every family's loader (`src/arch/<family>/weights.cpp`) declares which

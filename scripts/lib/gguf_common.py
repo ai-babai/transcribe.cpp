@@ -178,6 +178,8 @@ def reference_dtype_for(
     Keep this in sync with tools/transcribe-quantize/policy.cpp.
     """
     # Norm bucket.
+    if name in ("lang.embed.weight", "lang.fusion.0.emb.weight") or name.startswith("lang.film."):
+        return GGMLQuantizationType.F32
     if name.endswith(".bias"):
         return GGMLQuantizationType.F32
     if ".bn." in name:
