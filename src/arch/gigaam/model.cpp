@@ -795,6 +795,28 @@ transcribe_status run_batch_encode(GigaamSession *                         gc,
                                            });
 }
 
+transcribe_status run_batch_serial(GigaamSession *               gc,
+                                   const float * const *         pcm,
+                                   const int *                   n_samples,
+                                   int                           n,
+                                   const transcribe_run_params * params) {
+    for (int i = 0; i < n; ++i) {
+        if (gc->poll_abort()) {
+            return TRANSCRIBE_ERR_ABORTED;
+        }
+        if (pcm[i] == nullptr || n_samples[i] <= 0) {
+            transcribe_session::ResultSet rs;
+            rs.status = TRANSCRIBE_ERR_INVALID_ARG;
+            gc->batch_results.push_back(std::move(rs));
+            continue;
+        }
+        gc->clear_result();
+        const transcribe_status st = run(gc, pcm[i], n_samples[i], params);
+        gc->batch_results.push_back(gc->capture_result(st));
+    }
+    return TRANSCRIBE_OK;
+}
+
 transcribe_status run_batch(transcribe_session *          session,
                             const float * const *         pcm,
                             const int *                   n_samples,
@@ -807,6 +829,10 @@ transcribe_status run_batch(transcribe_session *          session,
     auto * gm = static_cast<GigaamModel *>(gc->model);
     if (gm == nullptr || gm->plan.scheduler_list.empty()) {
         return TRANSCRIBE_ERR_INVALID_ARG;
+    }
+    // Zapformer encodes each utterance separately. Let run() compute its mel once.
+    if (gm->hparams.encoder_kind == EncoderKind::Zapformer) {
+        return run_batch_serial(gc, pcm, n_samples, n, params);
     }
     transcribe::debug::init();
 
@@ -849,30 +875,13 @@ transcribe_status run_batch(transcribe_session *          session,
         // A batch whose longest clip needs more than one encoder window takes
         // the per-utterance path below, which windows each clip, so the
         // batched workspace stays bounded by n x one window.
-        // shortcut: Zapformer run_batch uses per-utterance loop instead of packed batching, upgrade when multi-utterance throughput matters.
-        if (gm->hparams.encoder_kind == EncoderKind::Conformer &&
-            plan_windows(enc_frames_for_mel(T_max)).n_windows() <= 1) {
+        if (plan_windows(enc_frames_for_mel(T_max)).n_windows() <= 1) {
             return run_batch_encode(gc, gm, mels, nf, n_mels, T_max, total_mel_us);
         }
     }
 
-    // Per-utterance path: clips longer than one encoder window, and the
-    // malformed-input fallback.
-    for (int i = 0; i < n; ++i) {
-        if (gc->poll_abort()) {
-            return TRANSCRIBE_ERR_ABORTED;
-        }
-        if (pcm[i] == nullptr || n_samples[i] <= 0) {
-            transcribe_session::ResultSet rs;
-            rs.status = TRANSCRIBE_ERR_INVALID_ARG;
-            gc->batch_results.push_back(std::move(rs));
-            continue;
-        }
-        gc->clear_result();
-        const transcribe_status st = run(session, pcm[i], n_samples[i], params);
-        gc->batch_results.push_back(gc->capture_result(st));
-    }
-    return TRANSCRIBE_OK;
+    // Long clips and malformed batches retain the per-utterance path.
+    return run_batch_serial(gc, pcm, n_samples, n, params);
 }
 
 }  // namespace
