@@ -136,6 +136,125 @@
       ],
       "verbatim_mismatches": []
     },
+    "F16": {
+      "sha256": "31552ab4eb766036f7ec3411d52d873b0072224d657ee1e59fb339f90a3399a1",
+      "cases": 252,
+      "verbatim_match_pytorch": 252,
+      "empty_outputs": 0,
+      "by_group": [
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 21,
+          "exact": 21,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 21,
+          "exact": 21,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 32,
+          "exact": 32,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 14,
+          "torch_errors": 14
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 32,
+          "exact": 32,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 10,
+          "torch_errors": 10
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 9,
+          "torch_errors": 9
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 80,
+          "exact": 80,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 70,
+          "torch_errors": 70
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 80,
+          "exact": 80,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 71,
+          "torch_errors": 71
+        }
+      ],
+      "verbatim_mismatches": []
+    },
     "Q8_0": {
       "sha256": "c94f7a8c89cd168deb9b29bdd53a8577142faecbc522cedf8bf7a117d85ad34e",
       "cases": 252,
@@ -303,6 +422,356 @@
           "pcm_sha256": "b2207d6b1f2c9591d8cd8d0dbc5e920d7704d71a6ea8d3320694b4e5c7a3edab",
           "language": "ba",
           "hint": "ba"
+        }
+      ]
+    },
+    "Q4_K_M": {
+      "sha256": "712d89052e3a2c0af2aa8454def53d64a0102857e6c959323f699d4fd2d56ba6",
+      "cases": 252,
+      "verbatim_match_pytorch": 206,
+      "empty_outputs": 0,
+      "by_group": [
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 21,
+          "exact": 18,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 6,
+          "torch_errors": 5
+        },
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 21,
+          "exact": 18,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 6,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 32,
+          "exact": 27,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 14,
+          "torch_errors": 14
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 32,
+          "exact": 28,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 11,
+          "torch_errors": 10
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 12,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 9,
+          "torch_errors": 9
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 13,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 6,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 15,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 15,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 80,
+          "exact": 63,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 66,
+          "torch_errors": 70
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 80,
+          "exact": 64,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 66,
+          "torch_errors": 71
+        }
+      ],
+      "verbatim_mismatches": [
+        {
+          "pcm_sha256": "6fa7493e115f6a236acb9ef3a9cc01af0f7ff6d06af6649bd70b8408b63d5577",
+          "language": "ky",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "6fa7493e115f6a236acb9ef3a9cc01af0f7ff6d06af6649bd70b8408b63d5577",
+          "language": "ky",
+          "hint": "ky"
+        },
+        {
+          "pcm_sha256": "41214ad580c8f2882523c16bdc39a17c7b11c9b73eb1c85c888208b625b267bf",
+          "language": "tk",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "41214ad580c8f2882523c16bdc39a17c7b11c9b73eb1c85c888208b625b267bf",
+          "language": "tk",
+          "hint": "tk"
+        },
+        {
+          "pcm_sha256": "91aa6adb326ab1bb60934f3bc75c31d86fda83bf9ef1d52ca5490ac2e4ed4121",
+          "language": "it",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "91aa6adb326ab1bb60934f3bc75c31d86fda83bf9ef1d52ca5490ac2e4ed4121",
+          "language": "it",
+          "hint": "it"
+        },
+        {
+          "pcm_sha256": "715f18e8331b91d0a52f4c3e17c4131bcd52fe4b045c19c382f13bef6e385067",
+          "language": "ru",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "afbfe2ebd3419f2edb24f842af38538df77f198443359c6bfacaf8a48dfe3cdc",
+          "language": "ru",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "afbfe2ebd3419f2edb24f842af38538df77f198443359c6bfacaf8a48dfe3cdc",
+          "language": "ru",
+          "hint": "ru"
+        },
+        {
+          "pcm_sha256": "33888e184047b79b334f626a2b13a456ac56d0fff09b39aafb38f3d1e5dc4912",
+          "language": "ru",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "33888e184047b79b334f626a2b13a456ac56d0fff09b39aafb38f3d1e5dc4912",
+          "language": "ru",
+          "hint": "ru"
+        },
+        {
+          "pcm_sha256": "9b6fba93e4685046eb0eb58c3473910e8fb6817cf2812062fb9392de6ad40666",
+          "language": "ru",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "9b6fba93e4685046eb0eb58c3473910e8fb6817cf2812062fb9392de6ad40666",
+          "language": "ru",
+          "hint": "ru"
+        },
+        {
+          "pcm_sha256": "16d773ee90a63600d374f877f7d8f4ff6cbe415c44a8b32d8f6316ee385f3205",
+          "language": "kk",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "3facd361b5802d3c29d72085228b2ad0d817fb143e50937252020428bce3a17c",
+          "language": "kk",
+          "hint": "kk"
+        },
+        {
+          "pcm_sha256": "aaf40df1c876db682271fb80eaf9b6519e1321c65797cedc63543425ae3c12e3",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "aaf40df1c876db682271fb80eaf9b6519e1321c65797cedc63543425ae3c12e3",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "2a56e1dd8fbd2c91d6f8af8045264d7a2aeb69dc4d241cce708e5ae3925e3cb0",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "e12d5cce9e2cc6e50974fa7a84b3adef602f51ec103ef11d0bdfe5bd3136fc68",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "e12d5cce9e2cc6e50974fa7a84b3adef602f51ec103ef11d0bdfe5bd3136fc68",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "ef5d3a2ec137e3c632000ca98a256ba1fbaa3c6fa4c650647e4f0aa0f20643fe",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "ef5d3a2ec137e3c632000ca98a256ba1fbaa3c6fa4c650647e4f0aa0f20643fe",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "edbf4ce4ca749f88f744dd71a77525951102466e3081e52385f15ebe2c6f6dcd",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "edbf4ce4ca749f88f744dd71a77525951102466e3081e52385f15ebe2c6f6dcd",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "1af5280f5d166453c1b60d1a07143ffc31ba0717a0fed22331d8405b9676902f",
+          "language": "uz",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "1af5280f5d166453c1b60d1a07143ffc31ba0717a0fed22331d8405b9676902f",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "e1751714727b93aeca9880265e2122874c8ce375d22975104e6925df26e127ad",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "ae2dd5d62ea8fccd9802a8996321348c60bad9b535c15163d2554a01060c7b79",
+          "language": "ky",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "ae2dd5d62ea8fccd9802a8996321348c60bad9b535c15163d2554a01060c7b79",
+          "language": "ky",
+          "hint": "ky"
+        },
+        {
+          "pcm_sha256": "acfe90ad50cb9dcb6b82a6d1d8ffd256e3f4d4e4b93e8ee4de7161a25846979a",
+          "language": "ky",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "4a9a9eed54633cc078a78a61caa1835935111cf6681c2dfec8d1eb30911243ec",
+          "language": "ky",
+          "hint": "ky"
+        },
+        {
+          "pcm_sha256": "a6fd866ce249b2be60877f1b74da0fe5b286b9346985106c84d11b291656435e",
+          "language": "en",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "a6fd866ce249b2be60877f1b74da0fe5b286b9346985106c84d11b291656435e",
+          "language": "en",
+          "hint": "en"
+        },
+        {
+          "pcm_sha256": "ab762a606eeaf0ab48fff67a2f271a596011191b73542e518b9248ff30b94e87",
+          "language": "en",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "ab762a606eeaf0ab48fff67a2f271a596011191b73542e518b9248ff30b94e87",
+          "language": "en",
+          "hint": "en"
+        },
+        {
+          "pcm_sha256": "e4cd765476f5788c00a4ef1bdcdf1d77a2ff353b2acefe8c0b1147a15ee69b3b",
+          "language": "en",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "e4cd765476f5788c00a4ef1bdcdf1d77a2ff353b2acefe8c0b1147a15ee69b3b",
+          "language": "en",
+          "hint": "en"
+        },
+        {
+          "pcm_sha256": "62cb6fdf1fce94f53cda87355801dec2f042d16221e8d7bbcbe7b6cb18d69d84",
+          "language": "ba",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "62cb6fdf1fce94f53cda87355801dec2f042d16221e8d7bbcbe7b6cb18d69d84",
+          "language": "ba",
+          "hint": "ba"
+        },
+        {
+          "pcm_sha256": "2ddbf46c2f35c8107517c4045487884334bef9b2d6ad27b0d18e56eaba8ef6d8",
+          "language": "ba",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "2ddbf46c2f35c8107517c4045487884334bef9b2d6ad27b0d18e56eaba8ef6d8",
+          "language": "ba",
+          "hint": "ba"
+        },
+        {
+          "pcm_sha256": "99f9e795ea45dbbb59735b0be07bccf40e9acfc0652f3fefbd8a121637cc4397",
+          "language": "ba",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "b2207d6b1f2c9591d8cd8d0dbc5e920d7704d71a6ea8d3320694b4e5c7a3edab",
+          "language": "ba",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "b2207d6b1f2c9591d8cd8d0dbc5e920d7704d71a6ea8d3320694b4e5c7a3edab",
+          "language": "ba",
+          "hint": "ba"
+        },
+        {
+          "pcm_sha256": "4bc65535d5230804c5788349071affdb7eafa8bc45b978f20c5c94e3a55ab4be",
+          "language": "tt",
+          "hint": "tt"
+        },
+        {
+          "pcm_sha256": "87929eb0b5e67cb44ddad7fb8ab1956da5d51d88154ad2885373c577bd862eef",
+          "language": "tt",
+          "hint": "auto"
         }
       ]
     }
@@ -1197,5 +1666,76 @@
         "ba_tt32": "common_voice_tt_37163050.mp3"
       }
     }
-  ]
+  ],
+  "paired_fleurs_vs_f32": {
+    "method": "5000 paired resamples of utterances within each language, seed 20261128, percentile 95% intervals in WER percentage points",
+    "results": {
+      "F16": {
+        "auto": {
+          "net_edits": 0,
+          "ref_words": 1422,
+          "lower_error_clips": 0,
+          "higher_error_clips": 0,
+          "ci95_percentage_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "explicit": {
+          "net_edits": 0,
+          "ref_words": 1422,
+          "lower_error_clips": 0,
+          "higher_error_clips": 0,
+          "ci95_percentage_points": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "Q8_0": {
+        "auto": {
+          "net_edits": 3,
+          "ref_words": 1422,
+          "lower_error_clips": 0,
+          "higher_error_clips": 2,
+          "ci95_percentage_points": [
+            0.0,
+            0.57
+          ]
+        },
+        "explicit": {
+          "net_edits": -2,
+          "ref_words": 1422,
+          "lower_error_clips": 2,
+          "higher_error_clips": 0,
+          "ci95_percentage_points": [
+            -0.352,
+            0.0
+          ]
+        }
+      },
+      "Q4_K_M": {
+        "auto": {
+          "net_edits": -4,
+          "ref_words": 1422,
+          "lower_error_clips": 5,
+          "higher_error_clips": 2,
+          "ci95_percentage_points": [
+            -0.704,
+            0.136
+          ]
+        },
+        "explicit": {
+          "net_edits": -5,
+          "ref_words": 1422,
+          "lower_error_clips": 6,
+          "higher_error_clips": 3,
+          "ci95_percentage_points": [
+            -0.895,
+            0.143
+          ]
+        }
+      }
+    }
+  }
 }

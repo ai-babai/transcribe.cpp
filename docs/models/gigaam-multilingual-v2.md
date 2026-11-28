@@ -3,7 +3,7 @@
 This offline variant produces cased, punctuated transcripts in 21 languages.
 It uses the E2E head of the [GigaAM Multilingual-v2 checkpoint](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/c21483b5e185ff32f6fb2e2c801f92f4e7fbfee8).
 The [downstream GGUF repository](https://huggingface.co/ai-babai/gigaam-multilingual-v2-gguf)
-hosts the Q8_0 model for dictation and the F32 model for numerical comparison.
+contains four weight files. Handy defaults to Q8_0. Q4_K_M is the smallest download, and F32 is the numerical reference.
 
 ## Transcribe
 
@@ -44,20 +44,41 @@ transcript completeness matters. The GGUF contains the E2E
 decoder and its vocabulary. The upstream checkpoint also contains a raw-text
 head and supports streaming modes.
 
-## CPU validation
+## Accuracy and download size
 
-The 126 unique recordings below produced 252 tests per GGUF on an Apple M4
-Pro. Each clip was decoded twice, using automatic conditioning and its
-recorded language. All 504 runs produced text. F32 reproduced the upstream
-PyTorch transcript in all 252 cases. Q8_0 reproduced it in 242 cases.
+Each format was tested on the same 126 short recordings on an Apple M4 Pro CPU,
+once in Auto and once with the recorded language. All 1,008 transcriptions
+produced text. The FLEURS columns below show word error rate and the number of
+word edits on 1,422 reference words, using 16 recordings each in English,
+Russian, Kazakh, Kyrgyz and Uzbek. The final column compares literal output
+with the original PyTorch model across all 252 runs for that format.
 
-| Public evaluation subset | Files | Reference words | PyTorch / F32 / Q8_0 errors, auto | PyTorch / F32 / Q8_0 errors, explicit |
+| GGUF | Download size | FLEURS WER, Auto | FLEURS WER, language hint | Exact text vs. PyTorch |
 | --- | ---: | ---: | ---: | ---: |
-| FLEURS (RU, EN, KK, UZ, KY) | 80 | 1,422 | 70 / 70 / 73 | 71 / 71 / 69 |
-| Common Voice 22.0 (BA, TT) | 32 | 214 | 14 / 14 / 14 | 10 / 10 / 10 |
-| One public utterance per supported language | 21 | 166 | 5 / 5 / 5 | 5 / 5 / 5 |
+| [F32](https://huggingface.co/ai-babai/gigaam-multilingual-v2-gguf/blob/main/gigaam-multilingual-v2-e2e-rnnt-F32.gguf) | 3,104.5 MB | 4.92% (70) | 4.99% (71) | 252/252 |
+| [F16](https://huggingface.co/ai-babai/gigaam-multilingual-v2-gguf/blob/main/gigaam-multilingual-v2-e2e-rnnt-F16.gguf) | 1,558.3 MB | 4.92% (70) | 4.99% (71) | 252/252 |
+| [Q8_0](https://huggingface.co/ai-babai/gigaam-multilingual-v2-gguf/blob/main/gigaam-multilingual-v2-e2e-rnnt-Q8_0.gguf) | 833.5 MB | 5.13% (73) | 4.85% (69) | 242/252 |
+| [Q4_K_M](https://huggingface.co/ai-babai/gigaam-multilingual-v2-gguf/blob/main/gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf) | 466.4 MB | 4.64% (66) | 4.64% (66) | 206/252 |
 
-The subsets overlap. Counts use the upstream text normalizer followed by
-word-level edit distance. The one-clip-per-language check verifies language
-handling. See the [per-recording results and source pins](gigaam-multilingual-v2-qa.json)
-for audio hashes and corpus identifiers.
+Q4_K_M had four fewer word errors than F32 in Auto and five fewer with
+a language hint on this FLEURS sample. The paired 95% intervals for the
+WER difference include zero in both modes. On the Bashkir and Tatar subset,
+Q4_K_M with a hint had one additional error.
+
+For F16, the standard quantizer stores 240 tensors in F16 and retains 385
+in F32. Q8_0 uses Q8_0 for the same 240 tensors. In the mixed Q4_K_M
+preset, 209 use Q4_K, 31 use Q8_0 and the remaining 385 retain F32.
+Download sizes use decimal MB.
+
+| Evaluation subset | Hint | Reference words | F32 | F16 | Q8_0 | Q4_K_M |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Common Voice 22.0, 16 Bashkir and 16 Tatar clips | auto | 214 | 6.54% (14) | 6.54% (14) | 6.54% (14) | 6.54% (14) |
+| Common Voice 22.0, 16 Bashkir and 16 Tatar clips | explicit | 214 | 4.67% (10) | 4.67% (10) | 4.67% (10) | 5.14% (11) |
+| One recording for each of the 21 languages | auto | 166 | 3.01% (5) | 3.01% (5) | 3.01% (5) | 3.61% (6) |
+| One recording for each of the 21 languages | explicit | 166 | 3.01% (5) | 3.01% (5) | 3.01% (5) | 3.61% (6) |
+
+The subsets overlap. Each percentage uses the upstream text normalizer and
+word-level edit distance. The one-clip-per-language check exercises all
+language hints. The [results and source pins](gigaam-multilingual-v2-qa.json)
+include the denominator, per-language Bashkir and Tatar counts, audio hashes
+and the recordings with output differences from PyTorch.
