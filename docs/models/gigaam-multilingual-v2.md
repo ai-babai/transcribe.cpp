@@ -82,3 +82,17 @@ word-level edit distance. The one-clip-per-language check exercises all
 language hints. The [results and source pins](gigaam-multilingual-v2-qa.json)
 include the denominator, per-language Bashkir and Tatar counts, audio hashes
 and the recordings with output differences from PyTorch.
+
+## Warm decoding speed
+
+Apple M4 Pro, four threads, engine `1219a29f`. Each pass decoded the same five
+utterances (RU, EN, KK, BA and TT), 34.992 seconds in total. Values are audio
+duration divided by median wall time over three passes after one warm-up.
+Model loading is excluded. A larger value means faster transcription.
+
+| GGUF | CPU | Metal |
+| --- | ---: | ---: |
+| F32 | 12.87× | 71.27× |
+| F16 | 5.90× | 74.57× |
+| Q8_0 | 17.75× | 72.73× |
+| Q4_K_M | 13.34× | 71.73× |

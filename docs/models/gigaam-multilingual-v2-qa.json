@@ -1737,5 +1737,117 @@
         }
       }
     }
+  },
+  "speed_m4_pro": {
+    "threads": 4,
+    "warmup_passes": 1,
+    "timed_passes": 3,
+    "audio_seconds_per_pass": 34.992,
+    "speech_languages": [
+      "ru",
+      "en",
+      "kk",
+      "ba",
+      "tt"
+    ],
+    "model_load_included": false,
+    "passes": [
+      {
+        "format": "F32",
+        "backend": "MTL0",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          490.966,
+          496.041,
+          490.342
+        ],
+        "median_wall_ms": 490.966,
+        "times_realtime": 71.27
+      },
+      {
+        "format": "Q4_K_M",
+        "backend": "MTL0",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          492.026,
+          486.54,
+          487.852
+        ],
+        "median_wall_ms": 487.852,
+        "times_realtime": 71.73
+      },
+      {
+        "format": "F16",
+        "backend": "MTL0",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          464.696,
+          471.993,
+          469.231
+        ],
+        "median_wall_ms": 469.231,
+        "times_realtime": 74.57
+      },
+      {
+        "format": "Q8_0",
+        "backend": "MTL0",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          476.424,
+          482.829,
+          481.091
+        ],
+        "median_wall_ms": 481.091,
+        "times_realtime": 72.73
+      },
+      {
+        "format": "F32",
+        "backend": "CPU",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          2718.568,
+          2702.777,
+          2756.243
+        ],
+        "median_wall_ms": 2718.568,
+        "times_realtime": 12.87
+      },
+      {
+        "format": "Q4_K_M",
+        "backend": "CPU",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          2627.003,
+          2622.944,
+          2620.617
+        ],
+        "median_wall_ms": 2622.944,
+        "times_realtime": 13.34
+      },
+      {
+        "format": "F16",
+        "backend": "CPU",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          5930.428,
+          5900.24,
+          6038.328
+        ],
+        "median_wall_ms": 5930.428,
+        "times_realtime": 5.9
+      },
+      {
+        "format": "Q8_0",
+        "backend": "CPU",
+        "audio_s": 34.992,
+        "pass_wall_ms": [
+          2004.767,
+          1957.592,
+          1971.708
+        ],
+        "median_wall_ms": 1971.708,
+        "times_realtime": 17.75
+      }
+    ]
   }
 }
