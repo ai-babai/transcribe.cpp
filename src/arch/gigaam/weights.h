@@ -75,13 +75,19 @@ struct GigaamHParams {
     // we read the KV so a future variant change is loud, not silent.
     std::string enc_conv_norm_type;
 
-    // Encoder (Zapformer, GigaAM-v4).
+    // Encoder (Zapformer).
     bool                               zap_causal_frontend = true;
+    bool                               zap_swish           = false;
     int32_t                            zap_fe_channels[3]  = { 16, 32, 64 };
     std::vector<ZapformerStageHParams> zap_stages;
     float                              zap_out_norm_scale = 0.2f;
     float                              zap_out_norm_eps   = 0.1f;
     float                              zap_rope_base      = 10000.0f;
+
+    // The GGUF order assigns embedding rows 1..N; row 0 is auto.
+    std::vector<std::string> language_codes;
+    int32_t                  language_dim = 0;
+    std::vector<int32_t>     film_layers;
 
     // RNN-T predictor + joint (HeadKind::RNNT only).
     int32_t     pred_hidden     = 0;
@@ -256,6 +262,8 @@ struct ZapformerLayerWeights {
     ggml_tensor * ff2_out_b = nullptr;
 
     ggml_tensor * out_norm_w = nullptr;
+    ggml_tensor * film_w     = nullptr;
+    ggml_tensor * film_b     = nullptr;
 };
 
 struct ZapformerStageWeights {
@@ -267,6 +275,12 @@ struct ZapformerStageWeights {
 struct ZapformerWeights {
     ZapformerFrontendWeights           frontend;
     std::vector<ZapformerStageWeights> stages;
+    ggml_tensor *                      language_embed = nullptr;
+    ggml_tensor *                      fusion_in_w    = nullptr;
+    ggml_tensor *                      fusion_lang_w  = nullptr;
+    ggml_tensor *                      fusion_in_b    = nullptr;
+    ggml_tensor *                      fusion_out_w   = nullptr;
+    ggml_tensor *                      fusion_out_b   = nullptr;
 };
 
 struct GigaamWeights {

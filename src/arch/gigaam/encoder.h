@@ -69,6 +69,7 @@ struct EncoderBuild {
     // divisible by max downsampling factor).
     ggml_tensor * zap_valid_mask_in = nullptr;  // [1, T_pad, 1] f32: 1 real / 0 pad
     ggml_tensor * zap_attn_mask_in  = nullptr;  // [T_pad, 1, 1, 1] f32: 0 real / -INF pad
+    ggml_tensor * zap_language_in   = nullptr;  // [1] i32: row in the language embedding table
     int           zap_T_orig        = 0;
 
     EncoderDumps  dumps{};
