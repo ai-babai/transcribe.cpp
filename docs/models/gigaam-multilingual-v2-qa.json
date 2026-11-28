@@ -1,0 +1,1201 @@
+{
+  "checkpoint": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/c21483b5e185ff32f6fb2e2c801f92f4e7fbfee8",
+  "upstream_reference": "https://github.com/salute-developers/GigaAM/tree/e9bbf2e773eedd217c6f0d3b89b9728c41332b7d",
+  "engine": "1219a29f22884c530162125e4183fabdaa37c205",
+  "backend": "CPU",
+  "platform": "macOS arm64, M4 Pro",
+  "threads": 3,
+  "reference_torch": "2.10.0 CPU FP32",
+  "audio": "mono 16 kHz signed PCM16, SHA-256 over the little-endian sample bytes",
+  "sources": {
+    "FLEURS": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "Common Voice Scripted Speech 22.0": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/tree/ae911de250fe9375d08e2daa2105b671d659d446"
+  },
+  "subsets": {
+    "all21": "one public clip per language across FLEURS and Common Voice",
+    "fleurs80": "16 test clips per language",
+    "ba_tt32": "16 test clips per language"
+  },
+  "results": {
+    "F32": {
+      "sha256": "830c0e8c77ea45bb59059d419f4cdc779ec7d6c41775394eb992af83eeb5bf0f",
+      "cases": 252,
+      "verbatim_match_pytorch": 252,
+      "empty_outputs": 0,
+      "by_group": [
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 21,
+          "exact": 21,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 21,
+          "exact": 21,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 32,
+          "exact": 32,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 14,
+          "torch_errors": 14
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 32,
+          "exact": 32,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 10,
+          "torch_errors": 10
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 9,
+          "torch_errors": 9
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 80,
+          "exact": 80,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 70,
+          "torch_errors": 70
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 80,
+          "exact": 80,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 71,
+          "torch_errors": 71
+        }
+      ],
+      "verbatim_mismatches": []
+    },
+    "Q8_0": {
+      "sha256": "c94f7a8c89cd168deb9b29bdd53a8577142faecbc522cedf8bf7a117d85ad34e",
+      "cases": 252,
+      "verbatim_match_pytorch": 242,
+      "empty_outputs": 0,
+      "by_group": [
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 21,
+          "exact": 21,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "all21",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 21,
+          "exact": 20,
+          "empty": 0,
+          "words": 166,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 32,
+          "exact": 32,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 14,
+          "torch_errors": 14
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 32,
+          "exact": 30,
+          "empty": 0,
+          "words": 214,
+          "gguf_errors": 10,
+          "torch_errors": 10
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 9,
+          "torch_errors": 9
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "ba",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 14,
+          "empty": 0,
+          "words": 119,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "auto",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "ba_tt32",
+          "language": "tt",
+          "hint": "explicit",
+          "cases": 16,
+          "exact": 16,
+          "empty": 0,
+          "words": 95,
+          "gguf_errors": 5,
+          "torch_errors": 5
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "auto",
+          "cases": 80,
+          "exact": 77,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 73,
+          "torch_errors": 70
+        },
+        {
+          "subset": "fleurs80",
+          "language": "ALL",
+          "hint": "explicit",
+          "cases": 80,
+          "exact": 75,
+          "empty": 0,
+          "words": 1422,
+          "gguf_errors": 69,
+          "torch_errors": 71
+        }
+      ],
+      "verbatim_mismatches": [
+        {
+          "pcm_sha256": "6fa7493e115f6a236acb9ef3a9cc01af0f7ff6d06af6649bd70b8408b63d5577",
+          "language": "ky",
+          "hint": "ky"
+        },
+        {
+          "pcm_sha256": "9b6fba93e4685046eb0eb58c3473910e8fb6817cf2812062fb9392de6ad40666",
+          "language": "ru",
+          "hint": "ru"
+        },
+        {
+          "pcm_sha256": "3facd361b5802d3c29d72085228b2ad0d817fb143e50937252020428bce3a17c",
+          "language": "kk",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "1af5280f5d166453c1b60d1a07143ffc31ba0717a0fed22331d8405b9676902f",
+          "language": "uz",
+          "hint": "uz"
+        },
+        {
+          "pcm_sha256": "c216cacaae03512933223548ddcaf6d96930f3c5879f5eb0952dac7ea832c09a",
+          "language": "ky",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "c4d6d9beb6acd17facff4acbfdc569c091387abc309502844692d87efd341e9d",
+          "language": "ky",
+          "hint": "auto"
+        },
+        {
+          "pcm_sha256": "e4cd765476f5788c00a4ef1bdcdf1d77a2ff353b2acefe8c0b1147a15ee69b3b",
+          "language": "en",
+          "hint": "en"
+        },
+        {
+          "pcm_sha256": "09dea1012cd2c36527e70896c1c37cc871fe59cf7dcc532907dff5d14fb661b4",
+          "language": "en",
+          "hint": "en"
+        },
+        {
+          "pcm_sha256": "2ddbf46c2f35c8107517c4045487884334bef9b2d6ad27b0d18e56eaba8ef6d8",
+          "language": "ba",
+          "hint": "ba"
+        },
+        {
+          "pcm_sha256": "b2207d6b1f2c9591d8cd8d0dbc5e920d7704d71a6ea8d3320694b4e5c7a3edab",
+          "language": "ba",
+          "hint": "ba"
+        }
+      ]
+    }
+  },
+  "recordings": [
+    {
+      "pcm_sha256": "4700cbce7efff4edf32c1f30f06e535e8b2461a16e2fed70ef4eadbb1aedf6f2",
+      "language": "ru",
+      "subset_ids": {
+        "all21": "ru_ru:10042408394614123272",
+        "fleurs80": "ru_ru:10042408394614123272"
+      }
+    },
+    {
+      "pcm_sha256": "13e249d77ff99fa7d255acf98216b31f11d1bdb59e286d56fec5cfb888ce5c75",
+      "language": "en",
+      "subset_ids": {
+        "all21": "en_us:10471564175308895403",
+        "fleurs80": "en_us:10471564175308895403"
+      }
+    },
+    {
+      "pcm_sha256": "b3a6400bbd86370a33a659d9b9bcdf88f7b9dc4fbc8d4b663f78db1f8d066959",
+      "language": "kk",
+      "subset_ids": {
+        "all21": "kk_kz:269374605800178121",
+        "fleurs80": "kk_kz:269374605800178121"
+      }
+    },
+    {
+      "pcm_sha256": "6fa7493e115f6a236acb9ef3a9cc01af0f7ff6d06af6649bd70b8408b63d5577",
+      "language": "ky",
+      "subset_ids": {
+        "all21": "ky_kg:562294378951449313",
+        "fleurs80": "ky_kg:562294378951449313"
+      }
+    },
+    {
+      "pcm_sha256": "f40806a5fd61a4201ed3b8719385ee020375ebc82680b73c3bed814c43d1ddac",
+      "language": "uz",
+      "subset_ids": {
+        "all21": "uz_uz:11578239547387740462",
+        "fleurs80": "uz_uz:11578239547387740462"
+      }
+    },
+    {
+      "pcm_sha256": "6cf414eea33e22e70966be13c0fbf5911035c213021e462058825ae829f39a5e",
+      "language": "be",
+      "subset_ids": {
+        "all21": "common_voice_be_26558454.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "d3ad420a7df9bb5fc686acb1198d370446241771cae89f26a239055b18423f4b",
+      "language": "fr",
+      "subset_ids": {
+        "all21": "common_voice_fr_17299399.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "b798f3abeb817e4fb7f7371c621144d202a11a8aa260a7c1a32edd161542dfed",
+      "language": "es",
+      "subset_ids": {
+        "all21": "common_voice_es_18307761.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "a2e20c6071857d1bf9588cea7924829f8baad12cee020819074d426f74ae5c8b",
+      "language": "ba",
+      "subset_ids": {
+        "all21": "common_voice_ba_25390589.mp3",
+        "ba_tt32": "common_voice_ba_25390589.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "7ad4d4252928cb059ce3d4c32c649aec0fcdacada3c80e26c5a4777b36cc7aec",
+      "language": "ka",
+      "subset_ids": {
+        "all21": "common_voice_ka_21356123.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "8f9127de1d2c46c92a15a4ad773bcd88cff54f8e871550026289e0e9bebcab5e",
+      "language": "hy",
+      "subset_ids": {
+        "all21": "common_voice_hy-AM_26058867.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "4316c53b0d47818c6946810c7bc24a0f8961f3cd3d135cd22e37f37a753cc52d",
+      "language": "ro",
+      "subset_ids": {
+        "all21": "common_voice_ro_20349609.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "41214ad580c8f2882523c16bdc39a17c7b11c9b73eb1c85c888208b625b267bf",
+      "language": "tk",
+      "subset_ids": {
+        "all21": "common_voice_tk_36931980.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "23f98c651e3ea049677160a811dbbf01eacd7fb72febe2e77a441f85631b0284",
+      "language": "az",
+      "subset_ids": {
+        "all21": "common_voice_az_26658645.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "e7dbbc35c92427f5b6afbdf543a27c241a6bbac40625331d4bbf0560fc8e7a31",
+      "language": "tg",
+      "subset_ids": {
+        "all21": "common_voice_tg_43302156.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "6a0843bce05d0a517ebd2775baef4c8af93c841a572f8d37bb6afd68c20caa08",
+      "language": "de",
+      "subset_ids": {
+        "all21": "common_voice_de_17300137.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "91aa6adb326ab1bb60934f3bc75c31d86fda83bf9ef1d52ca5490ac2e4ed4121",
+      "language": "it",
+      "subset_ids": {
+        "all21": "common_voice_it_17415776.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "477da1b2f10e1a0bcd2900af1525aeef377fff3ac8c1a87a9acb40a1fbae53ab",
+      "language": "nl",
+      "subset_ids": {
+        "all21": "common_voice_nl_17691032.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "a511d2d7cbc7bf2b3a9e551f66768a1e9bee8ed562df78b8826520b0cec7a156",
+      "language": "pl",
+      "subset_ids": {
+        "all21": "common_voice_pl_20551620.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "c2a804b14ecaa0509ba3b31a6ed85462b4b7405dd9855668e1763171b495d9a0",
+      "language": "pt",
+      "subset_ids": {
+        "all21": "common_voice_pt_19273358.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "b86b100326a7650fae08c21fff97f6c95df072b0265691db96cd3524a74e9465",
+      "language": "tt",
+      "subset_ids": {
+        "all21": "common_voice_tt_37440647.mp3",
+        "ba_tt32": "common_voice_tt_37440647.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "5fd834f62b1661e4d5c42e6a293ebb9aa0826d2c7fccf87bb51125b52011325e",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:7721997118013656128"
+      }
+    },
+    {
+      "pcm_sha256": "715f18e8331b91d0a52f4c3e17c4131bcd52fe4b045c19c382f13bef6e385067",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:13551361006884342562"
+      }
+    },
+    {
+      "pcm_sha256": "c03578e3f654e6754f0ccd6dad955566d795ec4fbb79670a4e3945c85df4b468",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:10536195230190303304"
+      }
+    },
+    {
+      "pcm_sha256": "95f1d8232195a63202259760ce23b180f42ad8e5c3092f3a0319ab94727c1a69",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:17412031616178787194"
+      }
+    },
+    {
+      "pcm_sha256": "09d34828e25f7ee03761505bf31c2675a07375b958008bdf64536bffb58fde28",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:925957722491074475"
+      }
+    },
+    {
+      "pcm_sha256": "e07273fc08e8e00fba8c2b21e5dbf9ee8970ffa7422b52fd1a27355aa36c2b12",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:17101861436898240405"
+      }
+    },
+    {
+      "pcm_sha256": "afbfe2ebd3419f2edb24f842af38538df77f198443359c6bfacaf8a48dfe3cdc",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:10188941853627582181"
+      }
+    },
+    {
+      "pcm_sha256": "54ff65488565d9576cd821a552b5dc758eed0556ea99e2457ab4549a6229bdb6",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:14558427421757237056"
+      }
+    },
+    {
+      "pcm_sha256": "81740230a8db348bff708cfce3ed1dcb7783bab81dc89373fffc05388c0a06e9",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:9187482218587468018"
+      }
+    },
+    {
+      "pcm_sha256": "33888e184047b79b334f626a2b13a456ac56d0fff09b39aafb38f3d1e5dc4912",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:14542918879386065585"
+      }
+    },
+    {
+      "pcm_sha256": "9b6fba93e4685046eb0eb58c3473910e8fb6817cf2812062fb9392de6ad40666",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:9971848678587381228"
+      }
+    },
+    {
+      "pcm_sha256": "32796447065ce5bba6517df2dfc1d16283bd007804db51140d452e130938ab7f",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:7042513928754660331"
+      }
+    },
+    {
+      "pcm_sha256": "37327349c92973ebb23e911aac3fb9c7fb914259003b9b8cdc4b6864d5c7004b",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:11980727414566966201"
+      }
+    },
+    {
+      "pcm_sha256": "fd7b47af8f5e424970894d3389e9f5380dbc51497b8d9f15fc4c2d20971e7b07",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:1210124946774637042"
+      }
+    },
+    {
+      "pcm_sha256": "6d8e4d6f76e1641526dbef1570046d06e3b4a5accd87f696d7c050270170894e",
+      "language": "ru",
+      "subset_ids": {
+        "fleurs80": "ru_ru:10582851702303651044"
+      }
+    },
+    {
+      "pcm_sha256": "f0140f2a56cbe3dee637600153bcfa3e6d60578f9654dd0dbf9e186d80034bc9",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:9835764151564761301"
+      }
+    },
+    {
+      "pcm_sha256": "024e43622fe35ec0379eeabf39cbe77c5c8cd56371a101bec70659439eea5f48",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:17470438766512732223"
+      }
+    },
+    {
+      "pcm_sha256": "c8af49d9908cde10a259cfbad2f1bf1c657fab153bccc065d5ce12488e1084e0",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:5974293727995024581"
+      }
+    },
+    {
+      "pcm_sha256": "16d773ee90a63600d374f877f7d8f4ff6cbe415c44a8b32d8f6316ee385f3205",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:8631182954021819163"
+      }
+    },
+    {
+      "pcm_sha256": "10000af420a11f0a6b0b7a4e01723506b92fe255c5c7a12cd022a5fbc5b42481",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:3536613518945240633"
+      }
+    },
+    {
+      "pcm_sha256": "3facd361b5802d3c29d72085228b2ad0d817fb143e50937252020428bce3a17c",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:13668758626493249661"
+      }
+    },
+    {
+      "pcm_sha256": "ba29509bfa7459c8969e1f99dca71f935f09e2b2228934f0d4017e83a3b926a6",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:1823573682670847079"
+      }
+    },
+    {
+      "pcm_sha256": "b9e93a59e25686bb31ef659185f59a34d1d33753c6b3e4ade7e52269a5a73b4a",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:14067447008848516435"
+      }
+    },
+    {
+      "pcm_sha256": "f7f7c79c417d85d38e01f108a26b2c38c63d6e5441d2727ed2edaa13ec4728c2",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:8848103153154193963"
+      }
+    },
+    {
+      "pcm_sha256": "96765e2bfd81989626bba1f243b50a6ba4c7604641775e524480b13ac22b349d",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:4321097439088762038"
+      }
+    },
+    {
+      "pcm_sha256": "9568858c7c3f1e5fa1b2cb9cb77d82bd46a50b73a2037d5a9113ddca6d6dfc2a",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:12758675681323535815"
+      }
+    },
+    {
+      "pcm_sha256": "b971b22e5c3953418c87db6ea3158151309382fd3e26f4712beb318943540aef",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:9289046248385295489"
+      }
+    },
+    {
+      "pcm_sha256": "d860c6d1672acbf2bd2ea2415e4fd76b30047fb3bf49faf2058fe37650616253",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:801333932928805748"
+      }
+    },
+    {
+      "pcm_sha256": "e062f3ac9891cd8db9816f5a6cd1384fbf4214a5057e18039074eb541e5dcc42",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:9385674633095218242"
+      }
+    },
+    {
+      "pcm_sha256": "e74042cfdc910b56697f359ac5b3b178dc6c9b85ef5fb2143b8bd8e38332b292",
+      "language": "kk",
+      "subset_ids": {
+        "fleurs80": "kk_kz:6833668552894895698"
+      }
+    },
+    {
+      "pcm_sha256": "dcb299557fd2c7d1bead0c75ab86801453c16cbb643cab6f98c45a8d4654959c",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:11944913131526794147"
+      }
+    },
+    {
+      "pcm_sha256": "8f6bbe0a986583b26758b3af2d5e11c2685f0b6ac7d235fb8fd28fda4a562319",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:3042970841503325494"
+      }
+    },
+    {
+      "pcm_sha256": "23acb5539faa62b41cc627588ae6cea978cabab16d518cfee3616aad4821b676",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:4806302825549590592"
+      }
+    },
+    {
+      "pcm_sha256": "aaf40df1c876db682271fb80eaf9b6519e1321c65797cedc63543425ae3c12e3",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:94250469485521898"
+      }
+    },
+    {
+      "pcm_sha256": "b3bbdc5b416f73f54070491514c4c20dce58de81db7701286d0e15e7f88c9f98",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:10800226157303355845"
+      }
+    },
+    {
+      "pcm_sha256": "0d9ca37aaf8154ca90449b73a059134a7d97f9e78ceb8cd64c3a2689d571fabb",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:9771590505369272542"
+      }
+    },
+    {
+      "pcm_sha256": "2a56e1dd8fbd2c91d6f8af8045264d7a2aeb69dc4d241cce708e5ae3925e3cb0",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:6902482927680666787"
+      }
+    },
+    {
+      "pcm_sha256": "e12d5cce9e2cc6e50974fa7a84b3adef602f51ec103ef11d0bdfe5bd3136fc68",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:14122942024147200929"
+      }
+    },
+    {
+      "pcm_sha256": "4557591c166a9f0b527b7c3d3b817ad47a6dd52a6bced6b85ec6a533340da20e",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:8110528969105246951"
+      }
+    },
+    {
+      "pcm_sha256": "ef5d3a2ec137e3c632000ca98a256ba1fbaa3c6fa4c650647e4f0aa0f20643fe",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:6720378665020980107"
+      }
+    },
+    {
+      "pcm_sha256": "faaa9fc172e8734e64cc9b24c36d854ae5ac6809cf6364a284d2657f0e3acd2f",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:3222949494950369068"
+      }
+    },
+    {
+      "pcm_sha256": "edbf4ce4ca749f88f744dd71a77525951102466e3081e52385f15ebe2c6f6dcd",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:10832406432570966057"
+      }
+    },
+    {
+      "pcm_sha256": "b8b212df246d91a50b0aad9b2c0e99cac59281206e8419414b7809d21b4193e8",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:12000713283269507944"
+      }
+    },
+    {
+      "pcm_sha256": "1af5280f5d166453c1b60d1a07143ffc31ba0717a0fed22331d8405b9676902f",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:13185878505414664057"
+      }
+    },
+    {
+      "pcm_sha256": "e1751714727b93aeca9880265e2122874c8ce375d22975104e6925df26e127ad",
+      "language": "uz",
+      "subset_ids": {
+        "fleurs80": "uz_uz:5336373697366946569"
+      }
+    },
+    {
+      "pcm_sha256": "596a866916eff03aaee706126a67d5629f13d30d55f2a5e7b8b43abc412a3423",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:8254771429698646424"
+      }
+    },
+    {
+      "pcm_sha256": "7b34f8226ff62ffa45e3fa6712b94b72507a5d300404b9a9b3555448c2c79ca7",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:6296513572490403837"
+      }
+    },
+    {
+      "pcm_sha256": "ae2dd5d62ea8fccd9802a8996321348c60bad9b535c15163d2554a01060c7b79",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:38785129753405156"
+      }
+    },
+    {
+      "pcm_sha256": "f107077b4a1a2407db086cf24519bf1a24d28e57ef9ec3aa8cfbcec44ea04288",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:11761529681059478965"
+      }
+    },
+    {
+      "pcm_sha256": "52535408e3a5573c69aaa924ff5fca477694e5b82f709b9770e7f6d9fee5edb2",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:14769594639253698149"
+      }
+    },
+    {
+      "pcm_sha256": "a3ce402f9c94f88fae532c6d11634bd2c779e4f7143de32d5af3662feafc0a85",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:7715954036451040007"
+      }
+    },
+    {
+      "pcm_sha256": "d7c3680db6bdece14d58ef40af340d614f50a895574134bc5b1f97d3013e6ceb",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:16388979475210171476"
+      }
+    },
+    {
+      "pcm_sha256": "c216cacaae03512933223548ddcaf6d96930f3c5879f5eb0952dac7ea832c09a",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:16067640611417856910"
+      }
+    },
+    {
+      "pcm_sha256": "acfe90ad50cb9dcb6b82a6d1d8ffd256e3f4d4e4b93e8ee4de7161a25846979a",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:4371464159345432320"
+      }
+    },
+    {
+      "pcm_sha256": "860179ba44ff7e9a0a75289b6d22ebca7764b5c25f12f94dff9f7db7d564eeb9",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:12110914333702551545"
+      }
+    },
+    {
+      "pcm_sha256": "da8b7ee3c40f502de3cbc408b4ba2c087926b4e090bb33d1f17e5224d2884c9a",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:1715814413757066826"
+      }
+    },
+    {
+      "pcm_sha256": "c4d6d9beb6acd17facff4acbfdc569c091387abc309502844692d87efd341e9d",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:2213372407435616998"
+      }
+    },
+    {
+      "pcm_sha256": "4a9a9eed54633cc078a78a61caa1835935111cf6681c2dfec8d1eb30911243ec",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:2003201132316571000"
+      }
+    },
+    {
+      "pcm_sha256": "37cfd2637fc1f3937626258ea783d54c9cf5efb16a2ac548b954abd01c162ca4",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:6434658372502856862"
+      }
+    },
+    {
+      "pcm_sha256": "c0f7873302f32502534ccfe4cfe2bc086bd410f143ea90cb6339cb6f0eb7e66d",
+      "language": "ky",
+      "subset_ids": {
+        "fleurs80": "ky_kg:13659060144560281615"
+      }
+    },
+    {
+      "pcm_sha256": "7112215e655384de40243e6e6998328eb416376ecf05f221176e2229bcef8308",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:11200231708585274851"
+      }
+    },
+    {
+      "pcm_sha256": "a6fd866ce249b2be60877f1b74da0fe5b286b9346985106c84d11b291656435e",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:3491234462595391279"
+      }
+    },
+    {
+      "pcm_sha256": "326cf08cba4527a4876338f405132b4f7376f10c4361f7aee21bda776c92ddfa",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:10536763405165824117"
+      }
+    },
+    {
+      "pcm_sha256": "6f341a0020c916a7844173fd3fff2dff7ff08cd93f72e12dcefd257b071a8b58",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:4168260504174612795"
+      }
+    },
+    {
+      "pcm_sha256": "eabe9d33fbf789b1ae2f1d67468501e768fb7d06dab509376b4e1d85d7780971",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:1803816418609037922"
+      }
+    },
+    {
+      "pcm_sha256": "be0b49cefbcc376825a35fdf8a9e100ecf77b72b9e51d77f1a86a7e8f584d7d5",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:68300966899801601"
+      }
+    },
+    {
+      "pcm_sha256": "cf9027ac14a68125dca2ae78f9fade3e50ce6c006f4bef03e4b4dc97fa5971cc",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:14076834086577911298"
+      }
+    },
+    {
+      "pcm_sha256": "ab762a606eeaf0ab48fff67a2f271a596011191b73542e518b9248ff30b94e87",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:7366992441583559574"
+      }
+    },
+    {
+      "pcm_sha256": "894dc85322cb471a08d3c8ad83f93b8831706272ed92ce860082db6afe4f287c",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:17858903836434412568"
+      }
+    },
+    {
+      "pcm_sha256": "e4cd765476f5788c00a4ef1bdcdf1d77a2ff353b2acefe8c0b1147a15ee69b3b",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:17720519199437095973"
+      }
+    },
+    {
+      "pcm_sha256": "eca51ed8a651a29ab83bfdf1d26d505d0f5cc1f44b74a1289d84723322686761",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:8837680402159291933"
+      }
+    },
+    {
+      "pcm_sha256": "451c1425cf2d15482f375e5c06db8827ef128241e417e89fb151e23ac531ab9f",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:8281638920677065102"
+      }
+    },
+    {
+      "pcm_sha256": "7831aad958c5bbf8033e0ba5dc9e11ad30bbf1afbb191c0263796d3d303f957f",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:3208417939957005389"
+      }
+    },
+    {
+      "pcm_sha256": "5c0e307a3c73519b577c23deaff2ca493faa7035033bf6cc21620966de5e75a4",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:1618638950277648344"
+      }
+    },
+    {
+      "pcm_sha256": "09dea1012cd2c36527e70896c1c37cc871fe59cf7dcc532907dff5d14fb661b4",
+      "language": "en",
+      "subset_ids": {
+        "fleurs80": "en_us:5198402243598272340"
+      }
+    },
+    {
+      "pcm_sha256": "8681bf5d005d55eb5939f353c90973473498b7f7a974fba3c5a3f4d07a8b9a15",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25390654.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "0f466a361a6089b61722ad68f630581bc600d5319660157bdfb68d174ca0cb2b",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25430789.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "da8d4d66daac8a6129cf43f612b21ca20c7c3af146703cbf2369602812eeb6a5",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25430027.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "62cb6fdf1fce94f53cda87355801dec2f042d16221e8d7bbcbe7b6cb18d69d84",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25632366.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "840b46d27192dc6ad6233ef19f78b99b5f5f452efc2a4afec4daec3cf846ada4",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25637292.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "589e092034b1bd60940aa1dbed726763ee1ee57c4e85261c536b6b8b618551de",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25782497.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "c2d7eba0ad34b680be37901ce9f55d3ed0949f589f7026a4c1ceebb1bb1052cb",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25782420.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "2ddbf46c2f35c8107517c4045487884334bef9b2d6ad27b0d18e56eaba8ef6d8",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25924543.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "99f9e795ea45dbbb59735b0be07bccf40e9acfc0652f3fefbd8a121637cc4397",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_25921483.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "53e1dbe03c657deedfebc623771ac28c65e861f81cb5571a377c3d7fa028e3fd",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_26103975.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "3213ee2f7aaf5aeb5f7983f1bad33396b691008ec3d9075bc71ff8359b40accc",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_26103865.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "71a85072378cd990ba910a66645803ef4eab7300b78938c45723683a822a0414",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_26249928.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "b2207d6b1f2c9591d8cd8d0dbc5e920d7704d71a6ea8d3320694b4e5c7a3edab",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_26249594.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "7b24f44f49d766620c147863cd17bfd75094283348891372c0333ce804dc9358",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_30643803.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "c79756319b94a3aab61baaa5a9e67fe90a2120071c88226a28a974659c7c4e08",
+      "language": "ba",
+      "subset_ids": {
+        "ba_tt32": "common_voice_ba_30643831.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "43605fa8adee2531b3759682a45aa022522db3234e0297faddf0fb433cbabf14",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17360327.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "167c9969a708befef62e2ea0c5090873b1538ca169b27db5755e97404b1c7ace",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17359657.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "cabbdb168feb6e392dc8bb4947bdaecb1523b47b74203173804b6d3af9c3f449",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17616668.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "4bc65535d5230804c5788349071affdb7eafa8bc45b978f20c5c94e3a55ab4be",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17616663.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "b9b02079c7f6f868df59a69eb13bbf99d10eec2a132b933aad42453da3d95de1",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17700709.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "599060fdf8f497075a587dccf6b1d1c3741642db54cd02c5b682a2e0182672c3",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17700611.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "5fdd7918ebdbd27f5dfb1605f6ddb59f66d868d859a1efeda57befa0cc66b8b7",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17870833.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "a2a01e8f78ec5504d131bfdf0d875ae5c230519c92e972d3ff8a379046603b3f",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_17866099.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "98bda242a1451fdc04b8455072ad0677012f617659c07ef82d9289e2ecebc862",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_19342280.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "d6bddf4edfd0b50e0928151e9ed9c8722da67e8e20f9e10aeddd803e2e3865e8",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_19342237.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "a7f7d799a6aab1906b7525aa0ffda96fc4b96c3119055cd7f25d4112f927433c",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_21355059.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "c2d1e325e95bf423fed578146c69db365a84e8a727e4657c4aa0905189f744eb",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_21350189.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "87929eb0b5e67cb44ddad7fb8ab1956da5d51d88154ad2885373c577bd862eef",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_25843556.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "6bd7108205f7131d516472888084c802abb58ae762ba90d041acd955ec962001",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_25843504.mp3"
+      }
+    },
+    {
+      "pcm_sha256": "4c8f484f9a75375542b74876aa910870a8bddff0873a119fb2a3a83f2c31701d",
+      "language": "tt",
+      "subset_ids": {
+        "ba_tt32": "common_voice_tt_37163050.mp3"
+      }
+    }
+  ]
+}
