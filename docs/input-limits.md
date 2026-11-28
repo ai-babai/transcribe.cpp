@@ -70,6 +70,12 @@ constant-memory caches (`cache_last_channel` / `cache_last_time` + the decoder
 LSTM state) rather than a growing KV, so it is unbounded. These families do not
 need and do not have a length gate.
 
+For GigaAM Multilingual-v2, a single run uses the same language conditioning
+across its encoder windows. With Auto, adjacent utterances in different
+languages can be omitted even within a single window. When utterance boundaries
+are available, submit mixed-language recordings as separate utterances and
+offset each result's timestamps by the utterance's start time.
+
 ### 2. Hard context cap — reject up front
 
 | Families | Limit source | Behavior |
