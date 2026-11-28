@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "GigaAM Multilingual-v2 E2E RNN-T. Author Torch 2.10.0 CPU F32 vs ggml CPU F32, one thread each.",
+    "Bounds are 1.5x the worst observed max and mean absolute errors over jfk/auto, fleurs-en/en, ru/ru, and fleurs-de/de, rounded up.",
+    "JFK drives the frontend and subsampler bounds: 142 of 70336 log-mel values exceed 1e-3 and the worst is a high-frequency bin with log energy near -16.4.",
+    "With the Torch mel injected for JFK, subsampler max_abs drops from 1.356e-4 to 1.049e-5, while post-fusion max_abs changes from 2.345e-3 to 2.325e-3.",
+    "Encoder and decoder-input bounds allow accumulated CPU arithmetic drift through 25 Zapformer layers. Worst post-fusion mean_abs is 8.187e-5.",
+    "Production frontend and exact transcript comparison remain enabled on every case."
+  ],
+  "frontend.mel.out": {"max_abs": 0.0072, "mean_abs": 0.000016},
+  "enc.mel.in": {"max_abs": 0.0072, "mean_abs": 0.000016},
+  "enc.subsample.out": {"max_abs": 0.00021, "mean_abs": 0.0000044},
+  "enc.out": {"max_abs": 0.0036, "mean_abs": 0.00013},
+  "rnnt.encoded": {"max_abs": 0.0036, "mean_abs": 0.00013},
+  "dec.enc_out": {"max_abs": 0.0036, "mean_abs": 0.00013}
+}

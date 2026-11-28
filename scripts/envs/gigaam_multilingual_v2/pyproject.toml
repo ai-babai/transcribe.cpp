@@ -1,0 +1,14 @@
+[project]
+name = "transcribe-gigaam-multilingual-v2-env"
+version = "0.1.0"
+description = "Pinned PyTorch reference for GigaAM Multilingual-v2"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # Keep the v3 reference on its existing author revision.
+    "gigaam @ git+https://github.com/salute-developers/GigaAM@e9bbf2e773eedd217c6f0d3b89b9728c41332b7d",
+    "torch==2.10.0",
+    "torchaudio==2.10.0",
+    "safetensors>=0.5",
+    "huggingface-hub>=0.30",
+    "gguf>=0.10", # Shared HF snapshot resolver imports gguf_common.
+]

@@ -1,0 +1,210 @@
+{
+  "schema_version": "transcribe-intake-v1",
+  "family": "gigaam",
+  "hf_repo": "ai-sage/GigaAM-Multilingual-v2",
+  "hf_revision": "c21483b5e185ff32f6fb2e2c801f92f4e7fbfee8",
+  "sources": {
+    "config": {
+      "kind": "hf_file",
+      "path": "config.json",
+      "status": "found",
+      "detail": "Pinned checkpoint config contains cfg.preprocessor, cfg.encoder, cfg.heads, and cfg.language_conditioning."
+    },
+    "weights": {
+      "kind": "hf_file",
+      "path": "model.safetensors",
+      "status": "found",
+      "detail": "Local snapshot verified by full SHA-256 before the reference load."
+    },
+    "tokenizer": {
+      "kind": "hf_file",
+      "path": "e2e_tokenizer.model",
+      "status": "found",
+      "detail": "4026 SentencePiece pieces. The RNN-T decoder appends blank at 4026."
+    },
+    "reference": {
+      "kind": "reference_code",
+      "path": "https://github.com/salute-developers/GigaAM/tree/e9bbf2e773eedd217c6f0d3b89b9728c41332b7d/gigaam",
+      "status": "found",
+      "detail": "GigaAMDualASR, ZapformerEncoder, FeatureExtractor and RNNTGreedyDecoding."
+    },
+    "card": {
+      "kind": "hf_file",
+      "path": "README.md",
+      "status": "found",
+      "detail": "MIT checkpoint, 21 language tags, two RNN-T heads, full-context and streaming support."
+    }
+  },
+  "variants": [
+    {
+      "name": "gigaam-multilingual-v2-e2e-rnnt",
+      "files": [
+        "config.json",
+        "model.safetensors",
+        "e2e_tokenizer.model",
+        "raw_tokenizer.model"
+      ]
+    }
+  ],
+  "config": {
+    "architecture_candidates": [
+      "encoder-transducer"
+    ],
+    "key_fields": {
+      "model_type": "gigaam",
+      "encoder": "ZapformerEncoder",
+      "encoder_layers": [
+        7,
+        12,
+        6
+      ],
+      "encoder_dims": [
+        1024,
+        1280,
+        1024
+      ],
+      "downsampling_factors": [
+        1,
+        2,
+        1
+      ],
+      "encoder_heads": [
+        16,
+        20,
+        16
+      ],
+      "query_head_dims": [
+        64,
+        64,
+        64
+      ],
+      "value_head_dims": [
+        64,
+        64,
+        64
+      ],
+      "causal_frontend": true,
+      "frontend_win_length": 320,
+      "mel_scale": "htk",
+      "head": "e2e",
+      "num_classes_including_blank": 4027,
+      "predictor_hidden": 320,
+      "predictor_layers": 1,
+      "max_symbols_per_frame": 3,
+      "language_embedding_dim": 128,
+      "language_embedding_slots": 32,
+      "auto_slot": 0,
+      "film_layers_zero_based": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23
+      ],
+      "late_fusion_hidden": 2048,
+      "upstream_streaming_context_ms": [
+        160,
+        320,
+        640
+      ]
+    }
+  },
+  "dtype": {
+    "expected": "float32",
+    "source": "manual",
+    "evidence": "Checkpoint storage is mixed F16/F32. The author model loads strictly into CPU F32 modules. The accuracy candidate expands weights to F32, matching the reference compute.",
+    "details": {
+      "config_declared": "float32",
+      "header_distribution": {
+        "F16": 620,
+        "F32": 29
+      }
+    }
+  },
+  "frontend": {
+    "sample_rate": 16000,
+    "n_mels": 64,
+    "hop_length": 160,
+    "fft_size": 320,
+    "window": "hann_periodic",
+    "normalization": "none",
+    "preemphasis": null,
+    "dither": 0.0,
+    "center": false,
+    "mel_filterbank_norm": null
+  },
+  "tokenizer": {
+    "type": "sentencepiece",
+    "vocab_size": 4026,
+    "special_tokens": {
+      "unk": 0,
+      "blank": 4026
+    },
+    "has_language_tokens": false
+  },
+  "capabilities": {
+    "languages": [
+      "ru",
+      "en",
+      "kk",
+      "ky",
+      "uz",
+      "be",
+      "fr",
+      "es",
+      "ba",
+      "ka",
+      "hy",
+      "ro",
+      "tk",
+      "az",
+      "tg",
+      "de",
+      "it",
+      "nl",
+      "pl",
+      "pt",
+      "tt"
+    ],
+    "language_detection": false,
+    "translation": false,
+    "timestamps": [
+      "segment",
+      "token"
+    ],
+    "streaming": false,
+    "speaker_diarization": false
+  },
+  "upstream_benchmarks": [
+    {
+      "dataset": "Publisher multilingual evaluation (corpus unspecified)",
+      "metric": "wer",
+      "score": 3.96,
+      "score_unit": "percent",
+      "source": "pinned model card",
+      "notes": "Publisher full-context auto average over 21 languages. No reproducible acceptance corpus identified by the card."
+    }
+  ],
+  "reference_framework": "author_repo_gigaam",
+  "reference_rationale": "Use the pinned GigaAM author repository with the original HF checkpoint and both tokenizer files. Hook the unmodified full-context model forward and decode its E2E head with the author greedy RNN-T loop. This is the same code path used by the separate Torch transcript QA baseline.",
+  "architecture_pattern": "encoder-transducer",
+  "known_risks": [
+    "Causal convolutional subsampling and the alternation of frame rates require exact alignment at odd frame counts and padded boundaries.",
+    "The 32-row conditioning embedding uses slot 0 for auto and distinct rows for the 21 known tags. FiLM and late fusion affect encoder activations even in auto mode. Auto emits text without an independent language label.",
+    "The two heads have different SentencePiece tokenizers, blank IDs and class counts. This port uses the formatted E2E head with a limit of three emitted symbols per encoder frame.",
+    "The author short-file transcribe path rejects audio above 30 seconds. Runtime long-form windowing and the author's separate VAD segmentation can produce different text at seams.",
+    "Upstream also offers 160, 320 and 640 ms streaming and a raw head. The current runtime port targets full-context E2E.",
+    "The reference frontend uses HTK mel with no filterbank normalization. Log-clamping magnifies FFT reduction differences near the floor."
+  ],
+  "intake_gaps": [
+    {
+      "field": "frontend",
+      "reason": "Generic preflight reads a standalone preprocessor file. This snapshot supplies cfg.preprocessor inside config.json; reviewed there and checked numerically against the Torch frontend."
+    },
+    {
+      "field": "tokenizer",
+      "reason": "Tokenizer is head-specific SentencePiece data. Generic Gate A does not read the binary e2e_tokenizer.model; piece count and IDs were inspected directly."
+    }
+  ]
+}

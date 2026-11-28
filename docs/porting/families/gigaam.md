@@ -11,6 +11,9 @@ pretraining checkpoint) intentionally out of scope.
 C++ change; WER, benchmarks, and publication are not done. See
 [GigaAM Multilingual Large CTC](#gigaam-multilingual-large-ctc).
 
+[GigaAM Multilingual-v2 E2E RNN-T](#gigaam-multilingual-v2-e2e-rnn-t) uses
+Zapformer with language conditioning. Its short-clip CPU gate passes at F32.
+
 ## Identity
 
 - Family key: `gigaam`
@@ -324,3 +327,80 @@ runs the reference side.
 
 `TRANSCRIBE_GIGAAM_GGUF=<gguf> ctest --test-dir build -R gigaam` passes
 with the F32, F16, and Q8_0 GGUFs of this variant.
+
+## GigaAM Multilingual-v2 E2E RNN-T
+
+Variant `gigaam-multilingual-v2-e2e-rnnt` uses the MIT-licensed
+[ai-sage checkpoint](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/c21483b5e185ff32f6fb2e2c801f92f4e7fbfee8).
+It uses a three-stack Zapformer encoder with causal subsampling and the
+formatted E2E RNN-T head. The source publishes a separate raw head and streaming
+contexts of 160, 320, and 640 ms. This variant targets offline full-context E2E.
+
+The language tags, in embedding row order after auto, are
+`ru en kk ky uz be fr es ba ka hy ro tk az tg de it nl pl pt tt`.
+A missing hint uses slot 0. An explicit tag selects its own embedding for
+encoder FiLM and late fusion. Auto transcribes without reporting a language
+label. The author decoder uses the E2E SentencePiece model with 4026 pieces,
+blank ID 4026, and up to three emitted symbols per encoder frame.
+
+### Numerical contract
+
+The reference runs the original checkpoint in CPU F32 using the
+[pinned GigaAM author code](https://github.com/salute-developers/GigaAM/tree/e9bbf2e773eedd217c6f0d3b89b9728c41332b7d)
+and the locked `scripts/envs/gigaam_multilingual_v2/` environment. The
+checkpoint stores a mix of F16 and F32 tensors. The accuracy GGUF stores
+F32 after expansion. The v2 environment uses the author revision with
+Zapformer and language conditioning.
+
+The dumper captures the author's unmodified forward pass and greedy decode.
+Dump shapes below omit the batch dimension and use row-major order.
+
+| Dump | Stage | Shape |
+|---|---|---|
+| `frontend.mel.out`, `enc.mel.in` | Computed log-mel and encoder input | `[64, T_mel]` |
+| `enc.subsample.out` | Causal subsampler output before stack padding | `[T_enc, 1024]` |
+| `enc.out` | Normalized and language-fused encoder output | `[1024, T_enc]` |
+| `rnnt.encoded`, `dec.enc_out` | Encoder output in decoder input layout | `[T_enc, 1024]` |
+
+The reference transcript contains the E2E text, token IDs and encoder-frame
+indices. The CLI gate compares the text exactly, including punctuation and
+casing. The golden clip cases exercise auto (`jfk`) and explicit `en`,
+`ru`, and `de`. The scope is single-window inference. Long-form window
+seams, batch behavior and other backends need separate evidence. The
+encoder hooks bracket the Zapformer stacks.
+
+### Capability checks
+
+| Capability | Target | Observed |
+|---|---|---|
+| Offline auto transcription | MUST PASS | Exact text on `jfk` in the CPU F32 gate. |
+| Offline explicit language hints | MUST PASS | Exact text on the English, Russian, and German golden clips. A runtime check on one fixed WAV produced 22 distinct decoder-input hashes for auto and the 21 explicit tags. |
+| Offline batch | MUST PASS | Runtime serial and batch text matched with one WAV and with two unequal-length WAVs for auto and explicit Russian. |
+| Formatted E2E output | Included | Exact case and punctuation on all golden clips. |
+| Token timestamps | Exposed by runtime | The CLI reports 40 ms token spans. Timestamp alignment accuracy was outside this comparison. |
+| Long-form | Exposed by runtime | The runtime overlaps encoder windows. Short-clip tensor parity does not cover seam accuracy or code-switching. |
+| Raw head and streaming | Outside this variant | Upstream publishes these modes separately from the offline E2E path used here. |
+
+### Reproduction
+
+From the repository root, point `SOURCE` at the pinned snapshot directory and
+`F32` at the converted accuracy GGUF. Use FFmpeg for author audio I/O and a
+CPU CLI built with validation hooks under `build/bin/`.
+
+```bash
+VARIANT=gigaam-multilingual-v2-e2e-rnnt
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTRANSCRIBE_METAL=OFF \
+    -DTRANSCRIBE_ENABLE_VALIDATION_HOOKS=ON
+cmake --build build --target transcribe-cli
+uv run scripts/preflight.py --family gigaam --variant "$VARIANT" --gate A --out "$QA"
+uv run scripts/preflight.py --family gigaam --variant "$VARIANT" --gate B --gguf "$F32" --out "$QA"
+VALIDATE_CPP_THREADS=1 uv run scripts/validate.py all --family gigaam --variant "$VARIANT" \
+    --model "$SOURCE" --gguf "$F32" --backend cpu --report
+```
+
+Set `QA` to a local output directory before running preflight. To use an
+existing build without moving binaries or keeping dumps in the checkout, put
+its `bin` and an external dump directory at the ignored `build/bin` and
+`build/validate` paths through symlinks. See the
+[porting log](../../../reports/porting/gigaam/gigaam-multilingual-v2-e2e-rnnt/_porting-log.md)
+for source, conversion and validation details.
